@@ -3,68 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AIPath · SJA Pathway</title>
-  <meta name="description" content="Open-source AI tooling for careers: CV parsing, resume scoring, skill matching and interview question generation. Try it live and pick a task to contribute.">
-  <meta property="og:title" content="AIPath · SJA Pathway open source">
-  <meta property="og:description" content="CV parser, resume scorer, skill matcher and interview question generator, built in the open.">
+  <title>AIPath · Open-source AI tooling for careers · SJA Pathway</title>
+  <meta name="description" content="Free, open-source AI tooling for careers: CV parsing, resume scoring, skill matching and interview questions. Try it live in your browser and pick a task to contribute.">
+  <meta property="og:title" content="AIPath by SJA Pathway: open-source AI tooling for careers">
+  <meta property="og:description" content="CV parser, resume scorer, skill matcher and interview question generator, built in the open. Try it live, then help build it.">
   <meta property="og:url" content="https://aipath.sjapathway.com">
-  <meta name="theme-color" content="#0A0A0A">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13120f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("sja-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header class="nav">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="/"><span class="brand-mark">AI</span>Path</a>
-      <nav>
+      <a class="brand" href="/" aria-label="AIPath by SJA Pathway, home">
+        <span class="logo-chip"><img src="/sja-pathway-logo.png" alt="SJA Pathway" width="480" height="394"></span>
+        <span class="brand-rule" aria-hidden="true"></span>
+        <span class="brand-name">AIPath</span>
+      </a>
+      <nav aria-label="Main">
         <a href="#features">Features</a>
         <a href="#demo">Try it</a>
         <a href="#tasks">Tasks</a>
         <a href="#start">Contribute</a>
-        <a class="gh" href="https://github.com/SJA-Pathway/AIPath" rel="noopener">GitHub</a>
       </nav>
+      <div class="nav-actions">
+        <a class="btn dark hide-sm" href="https://github.com/SJA-Pathway/AIPath" rel="noopener">GitHub</a>
+        <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme">
+          <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow">SJA Pathway · Open source · AI / ML Engineering track</p>
-        <h1>Open-source AI tooling <span class="accent">for careers</span></h1>
-        <p class="lede">A CV parser, resume scorer, skill matcher and interview question generator, built in the open by the community. Try the working baseline below, then pick a task and make it better.</p>
-        <div class="cta">
-          <a class="btn primary" href="#tasks">Pick a task</a>
-          <a class="btn" href="#demo">Try the live demo</a>
+  <main id="main">
+    <section class="hero sky">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="pill reveal"><span class="dot" aria-hidden="true"></span>Free · open source · AI / ML track</p>
+          <h1 class="display reveal">Open-source AI tooling <em>for careers.</em></h1>
+          <p class="lede reveal">A CV parser, resume scorer, skill matcher and interview question generator, built in the open by the community. Try the working baseline right here in your browser, then pick a task and make it smarter.</p>
+          <div class="cta reveal">
+            <a class="btn primary big" href="#tasks">Pick a task <span aria-hidden="true">→</span></a>
+            <a class="btn big" href="#demo">Try the live demo</a>
+          </div>
+          <dl class="stats reveal" id="stats" aria-live="polite"></dl>
         </div>
-        <dl class="stats" id="stats" aria-live="polite"></dl>
+        <div class="net-wrap" aria-hidden="true">
+          <canvas id="net"></canvas>
+          <span class="node-label" style="--x:8%;--y:16%">CV parser</span>
+          <span class="node-label" style="--x:62%;--y:8%">Skill matcher</span>
+          <span class="node-label" style="--x:4%;--y:74%">Resume scorer</span>
+          <span class="node-label" style="--x:56%;--y:84%">Interview Qs</span>
+        </div>
       </div>
     </section>
 
     <section id="features" class="band">
       <div class="wrap">
-        <h2>Features</h2>
-        <p class="sub">Each feature has a working baseline in <code>aipath/</code>. Progress bars count tasks shipped from the board.</p>
+        <p class="kicker reveal">What's inside</p>
+        <h2 class="display reveal">Five tools, each with a working baseline.</h2>
+        <p class="sub reveal">Every feature already runs in <code>aipath/</code>. The progress bars fill as tasks ship from the board.</p>
         <div class="features" id="features-grid"></div>
       </div>
     </section>
 
-    <section id="demo" class="band">
-      <div class="wrap">
-        <h2>Try it live</h2>
-        <p class="sub">Runs entirely in your browser, and nothing is uploaded. The sample CV and job description are fictional. Paste your own to try it.</p>
+    <section id="demo" class="band tinted">
+      <div class="topo" aria-hidden="true"></div>
+      <div class="wrap rel">
+        <p class="kicker reveal">Try it live</p>
+        <h2 class="display reveal">Runs in your browser. Nothing is uploaded.</h2>
+        <p class="sub reveal">The sample CV and job description are fictional. Paste your own to see how it scores.</p>
 
-        <div class="tabs" role="tablist" aria-label="Demo tool">
+        <div class="tabs reveal" role="tablist" aria-label="Demo tool">
           <button role="tab" aria-selected="true" data-tool="match">Skill matcher</button>
           <button role="tab" aria-selected="false" data-tool="score">Resume scorer</button>
           <button role="tab" aria-selected="false" data-tool="parse">CV parser</button>
           <button role="tab" aria-selected="false" data-tool="interview">Interview questions</button>
         </div>
 
-        <div class="demo">
-          <div class="inputs">
+        <div class="demo reveal">
+          <div class="inputs card">
             <label>CV text
               <textarea id="cv" rows="14" spellcheck="false"></textarea>
             </label>
@@ -79,15 +108,18 @@
               <button class="btn ghost" id="reset">Reset sample</button>
             </div>
           </div>
-          <div class="output" id="output" aria-live="polite"></div>
+          <div class="output card" id="output" aria-live="polite">
+            <div class="skeleton-block" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="tasks" class="band">
       <div class="wrap">
-        <h2>Task board</h2>
-        <p class="sub">What to work on next. Claiming a task opens a pre-filled GitHub issue so nobody duplicates your work. The board is rendered from <a href="https://github.com/SJA-Pathway/AIPath/blob/main/tasks.json"><code>tasks.json</code></a>, so update it in your PR when you ship.</p>
+        <p class="kicker reveal">Task board</p>
+        <h2 class="display reveal">Pick something to build.</h2>
+        <p class="sub reveal">Claiming a task opens a pre-filled GitHub issue so nobody duplicates your work. The board is rendered from <a href="https://github.com/SJA-Pathway/AIPath/blob/main/tasks.json"><code>tasks.json</code></a>, so mark your task done in the same PR.</p>
         <div class="track-tabs" role="tablist" aria-label="Track">
           <button role="tab" aria-selected="true" data-track="">All</button>
           <button role="tab" aria-selected="false" data-track="ai">AI features</button>
@@ -111,43 +143,87 @@
             </select>
           </label>
         </div>
-        <ul class="tasks" id="task-list"></ul>
+        <ul class="tasks" id="task-list">
+          <li class="task sk" aria-hidden="true"></li><li class="task sk" aria-hidden="true"></li><li class="task sk" aria-hidden="true"></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="challenge reveal">
+          <div>
+            <p class="kicker light">This month's challenge</p>
+            <h2 class="display">50 meaningful commits. <em>Get recognised.</em></h2>
+            <p>Make 50 meaningful commits this month and you'll get a <strong>certificate of appreciation</strong>, plus a feature on SJA Pathway's LinkedIn and website. Meaningful means real work: features, fixes, tests and docs. This is separate from the internship certificate and reference letter that come with the paid internship plans.</p>
+          </div>
+          <div class="counter" aria-hidden="true"><span id="count">0</span><small>commits</small></div>
+        </div>
       </div>
     </section>
 
     <section id="start" class="band">
       <div class="wrap two">
         <div>
-          <h2>Contribute</h2>
+          <p class="kicker reveal">Contribute</p>
+          <h2 class="display reveal">Your first PR, in five steps.</h2>
           <ol class="steps">
-            <li>Pick an open task above. Good first issues are a gentle start.</li>
-            <li>Click <strong>Claim on GitHub</strong> to open an issue, so others know it's taken.</li>
-            <li>Fork, branch as <code>feat/&lt;task-id&gt;-short-name</code>, and open a PR with tests.</li>
-            <li>Mark the task <code>done</code> in <code>tasks.json</code> in the same PR.</li>
-            <li>Say hello in the <strong>AIPath</strong> channel on <a href="https://discord.gg/qqE5EqXfdy" rel="noopener">Discord</a>.</li>
+            <li class="reveal"><b>Pick an open task</b> above. Good first issues are a gentle start.</li>
+            <li class="reveal"><b>Claim it on GitHub</b> so others know it's taken.</li>
+            <li class="reveal"><b>Fork and branch</b> as <code>feat/&lt;task-id&gt;-short-name</code>, and open a PR with tests.</li>
+            <li class="reveal"><b>Mark it done</b> in <code>tasks.json</code> in the same PR.</li>
+            <li class="reveal"><b>Tag the maintainer</b> on the PR and say hello on Discord.</li>
           </ol>
-          <p class="note">Contributing is free and open to everyone, and this track is aimed at people with 2–3 years of AI/ML experience. It gives you experience and portfolio work, but not a certificate or reference letter. Those come with the paid <a href="https://sjapathway.com/#pricing">internship plans</a>.</p>
+          <p class="note reveal">Contributing is completely free and open to everyone. This track is aimed at people with 2–3 years of AI/ML experience. If you have strong projects, 1 year works too.</p>
         </div>
-        <div>
-          <h3>Run it locally</h3>
-<pre><code>git clone https://github.com/SJA-Pathway/AIPath.git
+        <div class="reveal">
+          <h3 class="display small-h">Run it locally</h3>
+          <div class="code">
+            <div class="code-bar"><span></span><span></span><span></span><button type="button" class="copy" data-copy="#local">Copy</button></div>
+<pre id="local"><code>git clone https://github.com/SJA-Pathway/AIPath.git
 cd AIPath
 python3 -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -e ".[dev]"
 pytest                          # run the tests
 uvicorn aipath.api:app --reload # API at :8000/docs</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <p class="kicker reveal">Community</p>
+        <h2 class="display reveal">Stuck? Ask the people building it.</h2>
+        <div class="community">
+          <a class="card link-card reveal" href="https://discord.gg/N2hvaYvQDS" rel="noopener">
+            <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.8 19.8 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>
+            <h3 class="display">Discord</h3><p>100+ members. Questions, pairing and PR help.</p><span class="go">Join the server →</span>
+          </a>
+          <a class="card link-card reveal" href="https://whatsapp.com/channel/0029Vb6wksoL7UVaeAyIRA1N" rel="noopener">
+            <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+            <h3 class="display">WhatsApp channel</h3><p>1,000+ followers. New tasks and announcements.</p><span class="go">Follow the channel →</span>
+          </a>
+          <a class="card link-card reveal" href="https://github.com/SJA-Pathway/AIPath" rel="noopener">
+            <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+            <h3 class="display">GitHub</h3><p>The code, the issues and every PR so far.</p><span class="go">Open the repo →</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap foot">
-      <span>AIPath is an <a href="https://sjapathway.com/open-source">SJA Pathway open-source</a> project · MIT licence</span>
-      <span><a href="https://github.com/SJA-Pathway">All repos</a> · <a href="mailto:ceo@sjapathway.com">Contact</a></span>
+  <footer class="foot-wrap">
+    <div class="wrap">
+      <p class="display foot-line">Learn AI by building it. <em>In the open.</em></p>
+      <div class="foot">
+        <span>AIPath is an <a href="https://sjapathway.com/open-source">SJA Pathway open-source</a> project · MIT licence</span>
+        <span><a href="https://github.com/SJA-Pathway">All repos</a> · <a href="https://webpath.sjapathway.com">Cairn (WebPath)</a> · <a href="mailto:ceo@sjapathway.com">Contact</a></span>
+      </div>
     </div>
   </footer>
 
   <script type="module" src="/js/app.js"></script>
+  <script src="/js/ui.js" defer></script>
 </body>
 </html>

@@ -1,10 +1,10 @@
 # AIPath
 
+### ▶️ Live: **[aipath.sjapathway.com](https://aipath.sjapathway.com)**
+
 **Open-source AI tooling for careers: CV parsing, resume scoring, skill matching and interview question generation.**
 
 AIPath is an open-source project by [SJA Pathway](https://sjapathway.com) for the **AI/ML Engineering** track. It is built in the open by the community — contribute, learn, and build real, portfolio-worthy work.
-
-**Live demo and task board: [aipath.sjapathway.com](https://aipath.sjapathway.com)**
 
 ## What's in here
 
@@ -19,9 +19,13 @@ Python, FastAPI, scikit-learn, spaCy/transformers, plus TypeScript clients.
 
 ## Who can contribute
 
-Open source contribution is **free and open to everyone**, but this track is aimed at people with **2–3 years of professional experience** in AI/ML Engineering, because the work is real and largely self-directed.
+Open source contribution is **free and open to everyone**, but this track is aimed at people with **2–3 years of professional experience** in AI/ML Engineering, because the work is real and largely self-directed. **If you have strong projects, 1 year of experience works too.**
 
-> **Please note:** open-source contribution gives you **experience, references from your commit history, and portfolio material** — but it does **not** include a certificate or a reference letter. Those come with the paid [internship plans](https://sjapathway.com/#pricing), which include mentorship, structured tasks, and live company projects.
+### Monthly challenge
+
+Make **50 meaningful commits in a month** (features, fixes, tests or docs, not padding) and you'll receive a **certificate of appreciation**, plus a feature on SJA Pathway's LinkedIn and website.
+
+> **Please note:** the certificate of appreciation is separate from the **internship certificate and reference letter**, which come with the paid [internship plans](https://sjapathway.com/#pricing) along with mentorship, structured tasks and live company projects.
 
 ## Getting started
 
@@ -65,6 +69,14 @@ generate_questions("ML Engineer", cv_text, job_description)
 
 The core package has **no required dependencies**. Install extras as needed: `api` (FastAPI), `docs` (PDF/DOCX reading), `dev` (everything plus tests).
 
+## Design
+
+The site shares a look with the other SJA Pathway open-source projects ([Cairn / WebPath](https://webpath.sjapathway.com)): warm paper neutrals, the SJA Pathway gold as the single accent, Fraunces headings and Instrument Sans body text. The hero is a neural network that wires itself together.
+
+- Light and dark mode: follows your system setting, with a toggle in the navbar. Dark mode has its own palette.
+- Motion: scroll reveals, card lifts, a count-up challenge counter and skeleton loading. All of it respects `prefers-reduced-motion`.
+- Phone first: checked at 390px wide with no horizontal scroll and tap targets of at least 44px.
+
 ## The live site
 
 `site/` serves the demo and task board at [aipath.sjapathway.com](https://aipath.sjapathway.com). The build copies `tasks.json` and `aipath/data/skills.json` into the site, so the board always matches the repo.
@@ -89,7 +101,8 @@ The demo runs a JavaScript port of the engine in the browser. If you change the 
 
 | | |
 |---|---|
-| Discord | [https://discord.gg/qqE5EqXfdy](https://discord.gg/qqE5EqXfdy) |
+| Discord (100+ members) | [discord.gg/N2hvaYvQDS](https://discord.gg/N2hvaYvQDS) |
+| WhatsApp channel (1,000+) | [SJA Pathway on WhatsApp](https://whatsapp.com/channel/0029Vb6wksoL7UVaeAyIRA1N) |
 | Website | [sjapathway.com](https://sjapathway.com) |
 | All repos | [github.com/SJA-Pathway](https://github.com/SJA-Pathway) |
 | Contact | ceo@sjapathway.com |

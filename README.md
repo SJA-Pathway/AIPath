@@ -69,6 +69,16 @@ generate_questions("ML Engineer", cv_text, job_description)
 
 The core package has **no required dependencies**. Install extras as needed: `api` (FastAPI), `docs` (PDF/DOCX reading), `dev` (everything plus tests).
 
+## Shared hosting (hub/)
+
+`hub/` is one Cloudflare Worker (named `aipath`) that serves AIPath and the other SJA Pathway Path sites: FinPath, DataPath, SecPath, OpsPath, DesignPath, ContentPath, GrowthPath, HRPath, PMPath and QAPath. `hub/build.mjs` builds each repo's `site/` (cloning any that are missing next to this checkout) into `hub/dist/<site>/`, and `hub/worker.js` picks the folder from the request's hostname, so each Path keeps its own `<name>.sjapathway.com` address.
+
+```bash
+cd hub
+node build.mjs
+npx wrangler deploy   # maintainers only
+```
+
 ## Design
 
 The site shares a look with the other SJA Pathway open-source projects ([Cairn / WebPath](https://webpath.sjapathway.com)): warm paper neutrals, the SJA Pathway gold as the single accent, Fraunces headings and Instrument Sans body text. The hero is a neural network that wires itself together.
@@ -85,7 +95,7 @@ The site shares a look with the other SJA Pathway open-source projects ([Cairn /
 cd site
 npm install
 npm run dev      # local preview
-npm run deploy   # maintainers only: deploys to Cloudflare
+npm run deploy   # maintainers only: builds and deploys the shared Paths worker (see hub/)
 ```
 
 The demo runs a JavaScript port of the engine in the browser. If you change the Python behaviour, update `site/public/js/engine.js` to match (automated parity tests are task WEB-2).

@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "cd ../hub && node build.mjs && wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "^4.65.0"
